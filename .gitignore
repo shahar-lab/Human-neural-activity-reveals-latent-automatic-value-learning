@@ -1,0 +1,33 @@
+# data and results are not versioned (data: Zenodo; results: regenerated)
+data/
+outputs/
+figures/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+
+# compiled Stan models
+03_computational_model/models/*
+!03_computational_model/models/*.stan
+
+# MATLAB
+*.asv
+
+# EEG files and other data that must never be committed
+eeg_tel_aviv_raw/
+*.mat
+*.set
+*.fdt
+*.xdf
+*.rds
+*.Rdata
+*.rdata
+*.zip
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db

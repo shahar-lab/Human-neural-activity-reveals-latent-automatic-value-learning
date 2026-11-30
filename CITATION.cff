@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article."
+title: "Human neural activity reveals latent automatic value learning - analysis code"
+authors:
+  - family-names: Ben Artzi
+    given-names: Ido
+    affiliation: Tel Aviv University
+  - family-names: Daw
+    given-names: Nathaniel D.
+    affiliation: Princeton University
+  - family-names: Censor
+    given-names: Nitzan
+    affiliation: Tel Aviv University
+  - family-names: Wurm
+    given-names: Franz
+    affiliation: Leiden University
+  - family-names: Shahar
+    given-names: Nitzan
+    affiliation: Tel Aviv University
+license: MIT
+repository-code: "https://github.com/shahar-lab/Human-neural-activity-reveals-latent-automatic-value-learning"
+references:
+  - type: dataset
+    title: "Human neural activity reveals latent automatic value learning - behavioral and EEG data"
+    authors:
+      - family-names: Ben Artzi
+        given-names: Ido
+      - family-names: Daw
+        given-names: Nathaniel D.
+      - family-names: Censor
+        given-names: Nitzan
+      - family-names: Wurm
+        given-names: Franz
+      - family-names: Shahar
+        given-names: Nitzan
+    doi: "10.5281/zenodo.24685238"
+    url: "https://doi.org/10.5281/zenodo.24685238"
