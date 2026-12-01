@@ -64,10 +64,33 @@ source("run_all.R")      # all R analysis steps, in paper order
 or run the scripts one by one, in the order of the table above. `run_all.R` does not run the MATLAB preprocessing (the raw EEG is not shared) or `02_task_design/01_generate_random_walk.R` (the schedules used are on Zenodo), and runs parameter recovery only when `RUN_PARAMETER_RECOVERY <- TRUE`.
 
 Starting points:
-- **From the Zenodo data (default).** The Zenodo record contains the trial-by-trial prediction errors and compact outputs of the model fits. Steps 4–8 therefore run without refitting the model. Each EEG cluster analysis takes about an hour, and the combined-site analyses need about 30 GB of RAM.
+- **From the Zenodo data (default).** The Zenodo record contains the trial-by-trial prediction errors and compact outputs of the model fits. Steps 4–8 therefore run without refitting the model. The EEG steps (5–7) take about 7–8 hours in total (5000 permutations per analysis), and the combined-site analyses need about 30 GB of RAM.
 - **Refitting the model.** Set `RUN_MODEL_FITS <- TRUE` in [run_all.R](run_all.R). This adds six hierarchical fits (about 5 hours each with 4 free cores, the combined fits longer; the cmdstan draws need about 80 GB of disk: ~10 GB per site fit, ~20 GB per combined fit). On Windows, keep the repository at a short path: cmdstan cannot write output files whose full path exceeds 260 characters, and cmdstanr then reports only "File does not exist". Every later step then uses your fits automatically: scripts look for an input in `outputs/` first and fall back to `data/`.
 
 Results go to `outputs/<step>/` (tables, model objects) and `figures/` (one PDF per figure; Figures 2 and 3 have one PDF per site). Each analysis prints the numbers reported in the paper and saves them as CSV.
+
+### Expected results
+
+Running from the Zenodo data with the seeds in [config.R](config.R) gives these significant clusters (cluster-based permutation test, 0–1000 ms, 5000 permutations):
+
+| Paper | Analysis | Predictor | Cluster | p |
+|---|---|---|---|---|
+| Figure 2 | Tel Aviv | PE<sub>card</sub> (+) | 60–565 ms | .002 |
+| | Tel Aviv | PE<sub>location</sub> (−) | 450–790 ms | .038 |
+| | Leiden | PE<sub>card</sub> (+) | 160–995 ms | < .001 |
+| | Leiden | PE<sub>location</sub> (−) | 445–935 ms | .004 |
+| Figure 3 | Tel Aviv | PE<sub>card</sub> × PE<sub>location</sub> (+) | 165–995 ms | < .001 |
+| | Leiden | PE<sub>card</sub> × PE<sub>location</sub> (+) | 425–920 ms | < .001 |
+| Figure S3 | Combined | PE<sub>card</sub> (+) | 145–995 ms | < .001 |
+| | Combined | PE<sub>location</sub> (−) | 445–940 ms | .002 |
+| Figure S2 | Combined | reward (+) | 75–620 ms | < .001 |
+| | Combined | Q<sub>card</sub> (−) | 135–995 ms | < .001 |
+| | Combined | Q<sub>location</sub> (+) | 315–785 ms | .007 |
+| Figure S4 | Combined | PE<sub>card</sub> × PE<sub>location</sub> (+) | 205–995 ms | < .001 |
+
+Figure 4: 68 of 76 participants show a positive PE<sub>card</sub> × PE<sub>location</sub> cluster effect; intercept 0.80 [0.45, 1.14], slope on w<sub>location</sub> −0.38 [−1.24, 0.45] (95% HDI). Supplementary Note 3: Δelpd (full vs. card-only model) 6.36 (SE 4.05) in Tel Aviv, 5.90 (3.87) in Leiden, 12.96 (5.50) combined.
+
+Cluster times are sample times (5 ms steps). The permutation p-values depend on the random sign flips and can differ in the third decimal on other systems or R versions.
 
 ## Data
 
