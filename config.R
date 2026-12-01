@@ -12,6 +12,7 @@ OUTPUT_DIR  <- Sys.getenv("OUTPUT_DIR", "outputs")   # everything the scripts co
 FIGURE_DIR  <- Sys.getenv("FIGURE_DIR", "figures")   # every figure the scripts draw
 
 SITES <- c("tel_aviv", "leiden")
+SITE_LABELS <- c(tel_aviv = "Tel Aviv", leiden = "Leiden")   # figure titles
 
 # Reproducibility / compute
 SEED    <- 2026

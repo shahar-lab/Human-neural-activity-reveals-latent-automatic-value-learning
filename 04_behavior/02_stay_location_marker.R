@@ -39,7 +39,7 @@ write_csv(summary, output_path("04_behavior", "stay_location_summary.csv"))
 post_xlim <- c(-1, 1) * max(abs(unlist(draws))) * 1.05
 panels <- lapply(SITES, function(s) {
   (plot_conditional_effect(fits[[s]], "scaled_reward_oneback", "Previous reward", "P(stay location)",
-                          ylim = c(0.3, 0.6)) + ggtitle(s)) /
+                          ylim = c(0.3, 0.6)) + ggtitle(SITE_LABELS[[s]])) /
     plot_posterior(draws[[s]], expression(beta["Previous reward"]), post_xlim)
 })
 save_figure("Fig1C_stay_location.pdf", wrap_plots(panels, nrow = 1), width = 8, height = 6)

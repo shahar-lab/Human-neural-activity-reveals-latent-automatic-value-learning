@@ -37,7 +37,7 @@ write_csv(summary, output_path("04_behavior", "accuracy_ev_summary.csv"))
 post_xlim <- range(unlist(draws)) * c(0.95, 1.05)
 panels <- lapply(SITES, function(s) {
   (plot_conditional_effect(fits[[s]], "abs_diff_ev", expression("|" * Delta * "EV|"), "Accuracy",
-                          ylim = c(0.45, 0.95)) + ggtitle(s)) /
+                          ylim = c(0.45, 0.95)) + ggtitle(SITE_LABELS[[s]])) /
     plot_posterior(draws[[s]], expression(beta["|" * Delta * "EV|"]), post_xlim)
 })
 save_figure("FigS1_accuracy_ev.pdf", wrap_plots(panels, nrow = 1), width = 8, height = 6)

@@ -68,7 +68,7 @@ plot_encoding_panel <- function(res, predictor, title, colour, coords,
     b <- betas %>%
       filter(time >= clusters$start[i], time <= clusters$end[i]) %>%
       group_by(electrode) %>% summarise(beta = mean(.data[[predictor]], na.rm = TRUE), .groups = "drop")
-    plot_topo(b, coords, sprintf("%.0f-%.0f ms\n%s", clusters$start[i] * 1000, clusters$end[i] * 1000,
+    plot_topo(b, coords, sprintf("%.0f–%.0f ms\n%s", clusters$start[i] * 1000, clusters$end[i] * 1000,
                                  fmt_p(clusters$p_perm[i])), colour_limits)
   })
   p / patchwork::wrap_plots(topos, nrow = 1) + patchwork::plot_layout(heights = c(3, 2))
