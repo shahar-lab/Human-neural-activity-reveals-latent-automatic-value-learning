@@ -14,7 +14,7 @@ The folders follow the order of the analyses in the paper. Every script starts w
 |---|---|---|
 | **0 Data** | [00_data/download_data.R](00_data/download_data.R) | Downloads and unpacks the Zenodo record into `data/` |
 | **1 Preprocessing** | [01_preprocessing/behavior/01_create_trials.R](01_preprocessing/behavior/01_create_trials.R) | Methods, *Data Treatment*: trial coding, RT/omission exclusions, participant exclusions |
-| | [01_preprocessing/eeg_tel_aviv/](01_preprocessing/eeg_tel_aviv/) (MATLAB) | Methods, *EEG Recording / Preprocessing* (Tel Aviv). Needs the raw EEG, which is not shared; [see below](#eeg-preprocessing). |
+| | [01_preprocessing/eeg_tel_aviv/](01_preprocessing/eeg_tel_aviv/) (MATLAB) | Methods, *EEG Recording / Preprocessing* (Tel Aviv). Needs the raw EEG, available upon request; [see below](#eeg-preprocessing). |
 | **2 Task** | [02_task_design/01_generate_random_walk.R](02_task_design/01_generate_random_walk.R) | Methods, Eqs. 1–2: how the payoff schedules were generated |
 | | [02_task_design/02_plot_random_walk.R](02_task_design/02_plot_random_walk.R) | Figure 1B |
 | **3 Model** | [03_computational_model/01_parameter_recovery.R](03_computational_model/01_parameter_recovery.R), [01b_plot…](03_computational_model/01b_plot_parameter_recovery.R) | Methods, *Parameter recovery* (Figure S1) |
@@ -61,7 +61,7 @@ Open the project with the repository root as the working directory, then either:
 source("run_all.R")      # all R analysis steps, in paper order
 ```
 
-or run the scripts one by one, in the order of the table above. `run_all.R` does not run the MATLAB preprocessing (the raw EEG is not shared) or `02_task_design/01_generate_random_walk.R` (the schedules used are on Zenodo), and runs parameter recovery only when `RUN_PARAMETER_RECOVERY <- TRUE`.
+or run the scripts one by one, in the order of the table above. `run_all.R` does not run the MATLAB preprocessing (the raw EEG is not public) or `02_task_design/01_generate_random_walk.R` (the schedules used are on Zenodo), and runs parameter recovery only when `RUN_PARAMETER_RECOVERY <- TRUE`.
 
 Starting points:
 - **From the Zenodo data (default).** The Zenodo record contains the trial-by-trial prediction errors and compact outputs of the model fits. Steps 4–8 therefore run without refitting the model. The EEG steps (5–7) take about 7–8 hours in total (5000 permutations per analysis), and the combined-site analyses need about 30 GB of RAM.

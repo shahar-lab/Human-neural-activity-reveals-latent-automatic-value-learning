@@ -1,6 +1,6 @@
 # Tel Aviv EEG preprocessing (MATLAB / EEGLAB)
 
-These scripts turned the raw Tel Aviv recordings into the epochs shared on Zenodo (`data/eeg/tel_aviv/`). The raw recordings are not shared, so this folder documents the processing. The analyses (steps 5–7) start from the Zenodo epochs.
+These scripts turned the raw Tel Aviv recordings into the epochs shared on Zenodo (`data/eeg/tel_aviv/`). The raw recordings are not public (available upon request; see the main README), so this folder documents the processing. The analyses (steps 5–7) start from the Zenodo epochs.
 
 Requirements: MATLAB, EEGLAB 2024.2.1 with the ICLabel 1.7 plug-in.
 
