@@ -109,7 +109,7 @@ Participant IDs are pseudonyms (`tlv_001`…, `lei_001`…). They are used consi
 
    It saves `EEG_data` together with `surviving_trials`, the task trial number of each epoch, which is how epochs are paired with behavior.
 
-The raw recordings are not shared. A few recordings needed participant-specific repairs before step 1 (merging a recording split in two files; reconstructing event markers). Those one-off scripts are not included.
+The raw recordings are available upon request to nitzansh@tauex.tau.ac.il and franz25wurm@gmail.com.
 
 **Leiden** data were preprocessed at Leiden University following the protocol described in the Methods (EEGLAB 2025.0.0; 64-channel BioSemi, referenced to the averaged mastoids). The resulting epochs were then trimmed to −200…995 ms, baseline-corrected (−200–0 ms) and resampled to 200 Hz. Those scripts are not part of this repository.
 
