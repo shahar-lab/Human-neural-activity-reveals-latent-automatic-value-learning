@@ -69,29 +69,6 @@ Starting points:
 
 Results go to `outputs/<step>/` (tables, model objects) and `figures/` (one PDF per figure; Figures 2 and 3 have one PDF per site). Each analysis prints the numbers reported in the paper and saves them as CSV.
 
-### Expected results
-
-Running from the Zenodo data with the seeds in [config.R](config.R) gives these significant clusters (cluster-based permutation test, 0–1000 ms, 5000 permutations):
-
-| Paper | Analysis | Predictor | Cluster | p |
-|---|---|---|---|---|
-| Figure 2 | Tel Aviv | PE<sub>card</sub> (+) | 60–565 ms | .002 |
-| | Tel Aviv | PE<sub>location</sub> (−) | 450–790 ms | .038 |
-| | Leiden | PE<sub>card</sub> (+) | 160–995 ms | < .001 |
-| | Leiden | PE<sub>location</sub> (−) | 445–935 ms | .004 |
-| Figure 3 | Tel Aviv | PE<sub>card</sub> × PE<sub>location</sub> (+) | 165–995 ms | < .001 |
-| | Leiden | PE<sub>card</sub> × PE<sub>location</sub> (+) | 425–920 ms | < .001 |
-| Figure S3 | Combined | PE<sub>card</sub> (+) | 145–995 ms | < .001 |
-| | Combined | PE<sub>location</sub> (−) | 445–940 ms | .002 |
-| Figure S4 | Combined | reward (+) | 75–620 ms | < .001 |
-| | Combined | Q<sub>card</sub> (−) | 135–995 ms | < .001 |
-| | Combined | Q<sub>location</sub> (+) | 315–785 ms | .007 |
-| Figure S5 | Combined | PE<sub>card</sub> × PE<sub>location</sub> (+) | 205–995 ms | < .001 |
-
-Figure 4: 68 of 76 participants show a positive PE<sub>card</sub> × PE<sub>location</sub> cluster effect; intercept 0.80 [0.45, 1.14], slope on w<sub>location</sub> −0.38 [−1.24, 0.45] (95% HDI). Supplementary Note 3: Δelpd (full vs. card-only model) 6.36 (SE 4.05) in Tel Aviv, 5.90 (3.87) in Leiden, 12.96 (5.50) combined.
-
-Cluster times are sample times (5 ms steps). The permutation p-values depend on the random sign flips and can differ in the third decimal on other systems or R versions.
-
 ## Data
 
 The Zenodo record ([10.5281/zenodo.24685238](https://doi.org/10.5281/zenodo.24685238)) holds:
@@ -135,16 +112,6 @@ Participant IDs are pseudonyms (`tlv_001`…, `lei_001`…). They are used consi
 The raw recordings are not shared. A few recordings needed participant-specific repairs before step 1 (merging a recording split in two files; reconstructing event markers). Those one-off scripts are not included.
 
 **Leiden** data were preprocessed at Leiden University following the protocol described in the Methods (EEGLAB 2025.0.0; 64-channel BioSemi, referenced to the averaged mastoids). The resulting epochs were then trimmed to −200…995 ms, baseline-corrected (−200–0 ms) and resampled to 200 Hz. Those scripts are not part of this repository.
-
-## Changes relative to the original analysis code
-
-The analyses were re-organized for this repository. The statistical procedures are the ones described in the paper. Where the original code differed, the repository was corrected and the reported results were regenerated with it:
-- **Subject index of the Stan data.** The Tel Aviv-only fit had trial rows and the trial→participant index in different orders, so 5% of trials were evaluated with a neighbouring participant's parameters. Rows are now sorted and indexed consistently ([R/helpers/stan_model.R](R/helpers/stan_model.R)).
-- **Average re-reference.** For participants without usable mastoids, the EOG channel is now excluded from the average reference by label. A fixed channel index had excluded AF7 instead. This affected one analysed participant, who was re-preprocessed.
-- **Reproducibility.**
-  - Every stochastic step has a fixed seed (`config.R`), including MCMC, sign-flip permutations and ICA (`'rndreset','no'`).
-  - Parameter recovery uses 76 simulated agents, as stated in the paper.
-- **EEG time axis.** Epoch samples are labelled with their exact times (−200, −195, … 995 ms).
 
 ## License and citation
 
