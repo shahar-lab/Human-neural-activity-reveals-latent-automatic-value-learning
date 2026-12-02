@@ -1,18 +1,18 @@
 # Step 6.1 - interaction between the two prediction errors
 # (Results, "Neural activity reflects the interaction between feature-specific
-# prediction errors"; Figure 3, Supplementary Note 6 / Figure S4)
+# prediction errors"; Figure 3, Supplementary Note 6 / Figure S5)
 #
 # The product PE_card x PE_location is positive when both value updates share a
 # sign (congruent trials) and negative when they differ (incongruent trials).
 # First-level model:
 #   EEG ~ PE_card + PE_location + PE_card x PE_location
 # (the product is computed on the raw PEs and then z-scored like every predictor)
-# Run per site (Figure 3) and on both sites combined (Figure S4; its cluster is
+# Run per site (Figure 3) and on both sites combined (Figure S5; its cluster is
 # used in step 7).
 #
 # In:  data/eeg/, per-site trials with PEs
 # Out: outputs/06_eeg_pe_interaction/clusterperm_interaction_{site}.rds, clusters_interaction.csv
-#      figures/Fig3_{site}.pdf, figures/FigS4_combined.pdf
+#      figures/Fig3_{site}.pdf, figures/FigS5_combined.pdf
 
 source("setup.R")
 
@@ -39,7 +39,7 @@ for (site in c(SITES, "combined")) {
   print(tables[[site]])
 
   plot_encoding_figure(res, panel, colours, coords,
-                       file = if (site == "combined") "FigS4_combined.pdf" else paste0("Fig3_", site, ".pdf"),
+                       file = if (site == "combined") "FigS5_combined.pdf" else paste0("Fig3_", site, ".pdf"),
                        width = 5)
 }
 write_csv(bind_rows(tables), output_path("06_eeg_pe_interaction", "clusters_interaction.csv"))

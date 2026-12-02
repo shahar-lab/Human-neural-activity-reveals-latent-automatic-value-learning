@@ -1,4 +1,4 @@
-# Step 4.1 - participants learned the cards' values (Supplementary Note 2, Figure S1)
+# Step 4.1 - participants learned the cards' values (Supplementary Note 2, Figure S2)
 #
 # Hierarchical Bayesian logistic regression, per site:
 #   accuracy ~ |dEV| + (|dEV| || subject)
@@ -8,7 +8,7 @@
 #
 # In:  per-site trials (data/behavior/{site}_trials.csv)
 # Out: outputs/04_behavior/accuracy_ev_{site}.rds, accuracy_ev_summary.csv
-#      figures/FigS1_accuracy_ev.pdf
+#      figures/FigS2_accuracy_ev.pdf
 
 source("setup.R")
 library(brms)
@@ -40,4 +40,4 @@ panels <- lapply(SITES, function(s) {
                           ylim = c(0.45, 0.95)) + ggtitle(SITE_LABELS[[s]])) /
     plot_posterior(draws[[s]], expression(beta["|" * Delta * "EV|"]), post_xlim)
 })
-save_figure("FigS1_accuracy_ev.pdf", wrap_plots(panels, nrow = 1), width = 8, height = 6)
+save_figure("FigS2_accuracy_ev.pdf", wrap_plots(panels, nrow = 1), width = 8, height = 6)

@@ -1,5 +1,5 @@
 # Step 5.2 - control for the correlation between the two PEs
-# (Supplementary Note 5, Figure S2)
+# (Supplementary Note 5, Figure S4)
 #
 # Both PEs share the same reward (PE = reward - Q), so they correlate (r ~ .55).
 # Re-parameterized first-level model, on both sites combined:
@@ -8,7 +8,7 @@
 #
 # In:  data/eeg/, per-site trials with Q-values
 # Out: outputs/05_eeg_feature_specific_PEs/clusterperm_reward_q_combined.rds, clusters_reward_q.csv
-#      figures/FigS2_reward_q_combined.pdf
+#      figures/FigS4_reward_q_combined.pdf
 
 source("setup.R")
 
@@ -27,5 +27,5 @@ tab <- cluster_table(res, "combined")
 print(tab)
 write_csv(tab, output_path("05_eeg_feature_specific_PEs", "clusters_reward_q.csv"))
 
-plot_encoding_figure(res, panels, colours, comb$coords, file = "FigS2_reward_q_combined.pdf",
+plot_encoding_figure(res, panels, colours, comb$coords, file = "FigS4_reward_q_combined.pdf",
                      width = 14, ylim = c(-1.1, 1.1))

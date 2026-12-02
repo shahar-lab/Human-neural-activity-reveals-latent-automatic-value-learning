@@ -1,10 +1,10 @@
-# Step 3.1b - plot parameter recovery (Figure SX)
+# Step 3.1b - plot parameter recovery (Figure S1)
 #
 # A: population-level posteriors (grey) against the generating value (dashed)
 # B: true vs recovered (posterior mean) subject-level parameters
 #
 # In:  outputs/03_computational_model/recovery_*.csv (01_parameter_recovery.R)
-# Out: figures/FigSX_parameter_recovery.pdf
+# Out: figures/FigS1_parameter_recovery.pdf
 
 source("setup.R")
 library(ggdist)
@@ -52,4 +52,4 @@ p_ind <- lapply(params, function(p) {
 
 fig <- (wrap_plots(p_pop, ncol = 3) / wrap_plots(p_ind, ncol = 3)) +
   plot_annotation(tag_levels = list(c("A", rep("", 4), "B")))
-save_figure("FigSX_parameter_recovery.pdf", fig, width = 11, height = 12)
+save_figure("FigS1_parameter_recovery.pdf", fig, width = 11, height = 12)

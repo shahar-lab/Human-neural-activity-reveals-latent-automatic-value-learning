@@ -17,15 +17,15 @@ The folders follow the order of the analyses in the paper. Every script starts w
 | | [01_preprocessing/eeg_tel_aviv/](01_preprocessing/eeg_tel_aviv/) (MATLAB) | Methods, *EEG Recording / Preprocessing* (Tel Aviv). Needs the raw EEG, which is not shared; [see below](#eeg-preprocessing). |
 | **2 Task** | [02_task_design/01_generate_random_walk.R](02_task_design/01_generate_random_walk.R) | Methods, Eqs. 1–2: how the payoff schedules were generated |
 | | [02_task_design/02_plot_random_walk.R](02_task_design/02_plot_random_walk.R) | Figure 1B |
-| **3 Model** | [03_computational_model/01_parameter_recovery.R](03_computational_model/01_parameter_recovery.R), [01b_plot…](03_computational_model/01b_plot_parameter_recovery.R) | Methods, *Parameter recovery* (Figure SX) |
+| **3 Model** | [03_computational_model/01_parameter_recovery.R](03_computational_model/01_parameter_recovery.R), [01b_plot…](03_computational_model/01b_plot_parameter_recovery.R) | Methods, *Parameter recovery* (Figure S1) |
 | | [03_computational_model/02_fit_model.R](03_computational_model/02_fit_model.R) | Results, *Computational modeling*; Methods, Eqs. 3–8 |
 | | [03_computational_model/03_model_comparison.R](03_computational_model/03_model_comparison.R) | Supplementary Note 3 |
 | | [03_computational_model/04_extract_prediction_errors.R](03_computational_model/04_extract_prediction_errors.R) | Trial-by-trial PE<sub>card</sub>, PE<sub>location</sub> (posterior means) |
-| **4 Behavior** | [04_behavior/01_card_learning_accuracy.R](04_behavior/01_card_learning_accuracy.R) | Supplementary Note 2, Figure S1 |
+| **4 Behavior** | [04_behavior/01_card_learning_accuracy.R](04_behavior/01_card_learning_accuracy.R) | Supplementary Note 2, Figure S2 |
 | | [04_behavior/02_stay_location_marker.R](04_behavior/02_stay_location_marker.R) | Figure 1C (model-independent marker) |
 | **5 EEG: PEs** | [05_eeg_feature_specific_PEs/01_pe_card_location.R](05_eeg_feature_specific_PEs/01_pe_card_location.R) | Figure 2; Supplementary Note 4, Figure S3 |
-| | [05_eeg_feature_specific_PEs/02_reward_q_values.R](05_eeg_feature_specific_PEs/02_reward_q_values.R) | Supplementary Note 5, Figure S2 |
-| **6 EEG: interaction** | [06_eeg_pe_interaction/01_pe_interaction.R](06_eeg_pe_interaction/01_pe_interaction.R) | Figure 3; Supplementary Note 6, Figure S4 |
+| | [05_eeg_feature_specific_PEs/02_reward_q_values.R](05_eeg_feature_specific_PEs/02_reward_q_values.R) | Supplementary Note 5, Figure S4 |
+| **6 EEG: interaction** | [06_eeg_pe_interaction/01_pe_interaction.R](06_eeg_pe_interaction/01_pe_interaction.R) | Figure 3; Supplementary Note 6, Figure S5 |
 | **7 Latent learning** | [07_latent_learning/01_cluster_effect_vs_wlocation.R](07_latent_learning/01_cluster_effect_vs_wlocation.R) | Figure 4 |
 | **8 Supplementary** | [08_supplementary/01_wm_capacity.R](08_supplementary/01_wm_capacity.R) | Supplementary Note 8 |
 
@@ -83,10 +83,10 @@ Running from the Zenodo data with the seeds in [config.R](config.R) gives these 
 | | Leiden | PE<sub>card</sub> × PE<sub>location</sub> (+) | 425–920 ms | < .001 |
 | Figure S3 | Combined | PE<sub>card</sub> (+) | 145–995 ms | < .001 |
 | | Combined | PE<sub>location</sub> (−) | 445–940 ms | .002 |
-| Figure S2 | Combined | reward (+) | 75–620 ms | < .001 |
+| Figure S4 | Combined | reward (+) | 75–620 ms | < .001 |
 | | Combined | Q<sub>card</sub> (−) | 135–995 ms | < .001 |
 | | Combined | Q<sub>location</sub> (+) | 315–785 ms | .007 |
-| Figure S4 | Combined | PE<sub>card</sub> × PE<sub>location</sub> (+) | 205–995 ms | < .001 |
+| Figure S5 | Combined | PE<sub>card</sub> × PE<sub>location</sub> (+) | 205–995 ms | < .001 |
 
 Figure 4: 68 of 76 participants show a positive PE<sub>card</sub> × PE<sub>location</sub> cluster effect; intercept 0.80 [0.45, 1.14], slope on w<sub>location</sub> −0.38 [−1.24, 0.45] (95% HDI). Supplementary Note 3: Δelpd (full vs. card-only model) 6.36 (SE 4.05) in Tel Aviv, 5.90 (3.87) in Leiden, 12.96 (5.50) combined.
 

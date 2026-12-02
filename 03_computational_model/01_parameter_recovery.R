@@ -1,4 +1,4 @@
-# Step 3.1 - parameter recovery (Methods, "Parameter recovery"; Figure SX)
+# Step 3.1 - parameter recovery (Methods, "Parameter recovery"; Figure S1)
 #
 # Simulates 76 agents on the task (400 trials, payoff schedule randomwalk1)
 # with parameters drawn from
